@@ -1,0 +1,33 @@
+CREATE TABLE Sklad (
+    Product_ID VARCHAR(10) PRIMARY KEY,
+    Naimenovanie_tovara VARCHAR(100) NOT NULL,
+    Kategoriya VARCHAR(50) NOT NULL,
+    Stellazh VARCHAR(10) NOT NULL,
+    Otvetstvennyy_kladovshik VARCHAR(50) NOT NULL
+);
+
+-- Вставка тестовых данных из варианта 6
+INSERT INTO Sklad (Product_ID, Naimenovanie_tovara, Kategoriya, Stellazh, Otvetstvennyy_kladovshik) VALUES
+('A-100', 'Блокнот 48л.', 'Канцтовары', 'C-01', 'Иванов'),
+('A-101', 'Ручка гелевая', 'Канцтовары', 'C-01', 'Иванов'),
+('B-200', 'Молоток', 'Инструменты', 'И-05', 'Петров');
+-- Таблица товаров
+CREATE TABLE Products (
+    Product_ID VARCHAR(10) PRIMARY KEY,
+    Naimenovanie_tovara VARCHAR(100) NOT NULL,
+    Kategoriya VARCHAR(50) NOT NULL,
+    Stellazh VARCHAR(10) NOT NULL
+);
+
+-- Таблица стеллажей и кладовщиков
+CREATE TABLE Stellazhi (
+    Stellazh VARCHAR(10) PRIMARY KEY,
+    Otvetstvennyy_kladovshik VARCHAR(50) NOT NULL
+);
+INSERT INTO Stellazhi (Stellazh, Otvetstvennyy_kladovshik) VALUES
+('C-01', 'Иванов'),
+('И-05', 'Петров');
+INSERT INTO Tovary (Product_ID, Naimenovanie_tovara, Kategoriya, Stellazh) VALUES
+('A-100', 'Блокнот 48л.', 'Канцтовары', 'C-01'),
+('A-101', 'Ручка гелевая', 'Канцтовары', 'C-01'),
+('B-200', 'Молоток', 'Инструменты', 'И-05');
